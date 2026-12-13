@@ -9,32 +9,33 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/nicholas-fedor/watchtower/internal/api/config"
-	"github.com/nicholas-fedor/watchtower/internal/metrics"
-	"github.com/nicholas-fedor/watchtower/internal/scheduling"
-	"github.com/nicholas-fedor/watchtower/pkg/container/mocks"
-	"github.com/nicholas-fedor/watchtower/pkg/types"
+	"github.com/nicholas-fedor/watchtower/internal/container/filters"
+	"github.com/nicholas-fedor/watchtower/internal/observability/metrics"
+	"github.com/nicholas-fedor/watchtower/internal/update/schedule"
+	"github.com/nicholas-fedor/watchtower/internal/container/filters/mocks"
+	updateParams "github.com/nicholas-fedor/watchtower/internal/update/params"
+	updateConfig "github.com/nicholas-fedor/watchtower/internal/settings/config/update"
 )
 
 func TestDashboardManualUpdatePolicy(t *testing.T) {
 	app := testApp()
-	rejected := func(types.FilterableContainer) bool { return false }
-	opts := config.Options{
+	rejected := func(filters.FilterableContainer) bool { return false }
+	opts := Options{
 		Filter: rejected,
-		BaseParams: types.UpdateParams{Filter: rejected, MonitorOnly: true, NoRestart: true, LabelEnable: true},
+		BaseParams: updateParams.Params{Filter: rejected, Policy: updateConfig.Policy{MonitorOnly: true}, NoRestart: true, LabelEnable: true},
 		DefaultMetrics: func() *metrics.Metrics { return testMetrics },
-		UpdateLock: scheduling.NewUpdateLock(),
+		UpdateLock: schedule.NewUpdateLock(),
 	}
 	called := false
-	opts.RunUpdatesWithNotifications = func(ctx context.Context, filter types.Filter, params types.UpdateParams) *metrics.Metric {
+	opts.RunUpdatesWithNotifications = func(ctx context.Context, filter filters.Filter, params updateParams.Params) *metrics.Metric {
 		called = true
-		assert.True(t, types.IsManualUpdate(ctx))
+		assert.True(t, updateConfig.IsManualUpdate(ctx))
 		assert.True(t, params.ManualUpdate)
 		assert.False(t, params.MonitorOnly)
 		assert.False(t, params.NoRestart)
 		assert.False(t, params.LabelEnable)
 		for _, name := range []string{"/app.one", "/appXone", "/app.one-other"} {
-			c := new(mocks.FilterableContainer)
+			c := new(mocks.MockFilterableContainer)
 			c.On("Name").Return(name)
 			assert.Equal(t, name == "/app.one", filter(c))
 			assert.Equal(t, name == "/app.one", params.Filter(c))
@@ -52,12 +53,12 @@ func TestDashboardManualUpdatePolicy(t *testing.T) {
 	assert.True(t, opts.BaseParams.MonitorOnly)
 	assert.True(t, opts.BaseParams.LabelEnable)
 	assert.False(t, opts.Filter(nil))
-	assert.False(t, types.IsManualUpdate(context.Background()))
+	assert.False(t, updateConfig.IsManualUpdate(context.Background()))
 }
 
 func TestDashboardManualUpdateRejectsUntargetedRequests(t *testing.T) {
 	app := testApp()
-	opts := config.Options{UpdateLock: scheduling.NewUpdateLock()}
+	opts := Options{UpdateLock: schedule.NewUpdateLock()}
 	registerManualUpdateRoute(t.Context(), app, testAuthMiddleware(), opts)
 	for _, query := range []string{"", "?container=", "?container=app&async=true", "?image=app"} {
 		req := httptest.NewRequest(http.MethodPost, "/v1/manual-update"+query, nil)

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.3 — 2026-12-13
+
+- Une mise à jour ciblée signale une erreur si le nombre de conteneurs vérifiés diffère du nombre demandé, même si Watchtower ne signale aucun échec.
+- Une cible envoyée dans l’URL ou sous forme de fichier ne peut plus déclencher une vérification globale par inadvertance.
+- Passage à Watchtower 1.25.0 et adaptation de l’extension Go des mises à jour manuelles. Les exclusions automatiques restent en vigueur après une intervention manuelle.
+- Mise à jour de Go (1.27.5), Python (3.15.3), Gunicorn (27.0.1), des dépendances Python verrouillées et de docker/login-action (4.8.0).
+- Le test d’intégration supprime aussi l’image temporaire après vérification.
+
+Validation locale réussie avec 110 tests Python, les parcours Chromium sur ordinateur et mobile avec API simulées, les tests Go des composants modifiés, la construction Alpine, la validation Compose, l’audit Python et le remplacement puis le redémarrage d’un conteneur Docker jetable sans modification du conteneur voisin.
+
 ## 1.5.2 — 2026-11-01
 
 - Colonne Watchtower fondée sur la sélection du moteur actif, avec modes automatique, surveillance seule, exclusion et indisponibilité ; bilan des groupes et indication du mode image locale.

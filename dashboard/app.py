@@ -170,7 +170,7 @@ def _resolve_action_targets(values):
 def trigger_update():
     params = {}
     # Never forward user-supplied patterns: Watchtower treats names as regexes.
-    if request.data and not request.form:
+    if request.args or request.files or (request.data and not request.form):
         return jsonify({"status": "error", "message": "Format de requête invalide."}), 400
     targeted = bool(set(request.form) - {"csrf_token"})
     if targeted:
@@ -204,7 +204,7 @@ def trigger_update():
             )
             if failed or scan_failed:
                 return jsonify({"status": "error", "message": message + " Consultez les journaux Watchtower."}), 502
-            if targeted and (scanned == 0 or skipped > 0):
+            if targeted and (scanned != len(targets) or skipped > 0):
                 return jsonify({"status": "error", "message": message + " La mise à jour de toutes les cibles n'a pas pu être confirmée. Consultez les journaux."}), 409
             return jsonify(
                 {"status": "success", "message": message}

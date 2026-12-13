@@ -35,6 +35,7 @@ cleanup() {
   if ((${#probe_names[@]})); then
     docker rm --force "${probe_names[@]}" >/dev/null || true
   fi
+  if [[ -n "${probe_image:-}" ]]; then docker image rm "$probe_image" >/dev/null || true; fi
   docker rm --force "$container_id" >/dev/null || true
 }
 trap cleanup EXIT

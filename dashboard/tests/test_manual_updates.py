@@ -74,10 +74,27 @@ class TestManualUpdates(unittest.TestCase):
         self.assertIn("1 mis à jour", response.json["message"])
 
     def test_group_targets_all_members_independently_of_watchtower(self):
+        self.post.return_value.json.return_value["summary"]["scanned"] = 3
         response = self.update({"image": "example/app:latest"})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(self.post.call_args.kwargs["params"],
                          {"container": r"^app\.one$,^app\-two$,^excluded$"})
+
+    def test_group_requires_matching_scan_count(self):
+        for scanned in (1, 2, 4):
+            with self.subTest(scanned=scanned):
+                self.post.return_value.json.return_value["summary"]["scanned"] = scanned
+                response = self.update({"image": "example/app:latest"})
+                self.assertEqual(response.status_code, 409)
+                self.assertEqual(response.json["status"], "error")
+
+    def test_misplaced_targets_never_trigger_global_update(self):
+        from io import BytesIO
+        response = self.client.post("/update?container=app.one", headers=self.headers)
+        self.assertEqual(response.status_code, 400)
+        response = self.update({"container": (BytesIO(b"app.one"), "target")})
+        self.assertEqual(response.status_code, 400)
+        self.post.assert_not_called()
 
     def test_global_update_accepts_csrf_form_without_filter(self):
         response = self.update({"csrf_token": dashboard_app.CSRF_TOKEN})

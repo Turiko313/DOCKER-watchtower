@@ -33,7 +33,8 @@ def run(browser_executable=None):
         update_calls.append(kwargs["params"])
         time.sleep(.15)
         response = Mock(status_code=200)
-        response.json.return_value = {"summary": dict(scanned=1, updated=0,
+        scanned = len(kwargs["params"]["container"].split(","))
+        response.json.return_value = {"summary": dict(scanned=scanned, updated=0,
                                                       failed=int(mode["update_failure"]), skipped=0)}
         return response
 

@@ -2,7 +2,7 @@
 
 Image tout-en-un pour mettre à jour des conteneurs Docker avec :
 
-- le fork maintenu **[nicholas-fedor/watchtower](https://github.com/nicholas-fedor/watchtower)**, figé en version `v1.23.2` ;
+- le fork maintenu **[nicholas-fedor/watchtower](https://github.com/nicholas-fedor/watchtower)**, figé en version `v1.25.0` ;
 - un dashboard Flask/Gunicorn pour consulter les conteneurs, les métriques et déclencher une vérification ;
 - une page de paramètres persistée dans un volume Docker ;
 - des notifications Discord via Shoutrrr ;
@@ -11,7 +11,7 @@ Image tout-en-un pour mettre à jour des conteneurs Docker avec :
 
 L’ancien projet `containrrr/watchtower` est archivé. Cette image compile le fork
 maintenu depuis son commit immuable
-`cd5946be205ea0a60dd31235a11f04ac9851ebf6`.
+`5dedd4170f98e98ca0a0ecd08af9a721aa83a4e3`.
 Un correctif local versionné dans `watchtower/` ajoute une action manuelle
 indépendante de la sélection automatique, avec le même moteur et le même verrou
 de mise à jour. Ses tests Go sont exécutés pendant la construction de l'image.
@@ -372,7 +372,7 @@ et ne modifie aucun conteneur réel :
 python dashboard/tests/browser_manual_actions.py
 ```
 
-La CI utilise Python 3.15.1. Avant de publier une version, elle exige la réussite
+La CI utilise Python 3.15.3. Avant de publier une version, elle exige la réussite
 des tests, de `pip check`, de l'audit et de la validation Compose. Elle construit
 ensuite l'image et la teste sous Alpine : mêmes tests, démarrage des trois
 processus, authentification du dashboard et accès aux métriques Watchtower.

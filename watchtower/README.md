@@ -3,7 +3,7 @@
 `manual-update.patch` s'applique uniquement au commit Watchtower vérifié par le
 Dockerfile. `overlay/` ajoute les fichiers Go de l'endpoint `/v1/manual-update`
 et ses tests. La construction vérifie le patch et exécute les tests des packages
-routes, container et types avant de compiler le binaire.
+routes, container, container/client et settings/config/update avant de compiler le binaire.
 
 L'endpoint manuel réutilise le pipeline de remplacement Docker, les notifications
 et le verrou partagé du moteur. Une cible conteneur est obligatoire et le dashboard

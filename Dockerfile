@@ -1,10 +1,10 @@
 # =============================================================
 # Stage 1 - Build the maintained Watchtower fork from an immutable commit
 # =============================================================
-FROM golang:1.27.3-alpine@sha256:b8c9b82affbbb82a020bbcf998dad2ba9516944ac7e883524642a481a9505e9c AS builder
+FROM golang:1.27.5-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS builder
 
-ARG WATCHTOWER_VERSION=v1.23.2
-ARG WATCHTOWER_COMMIT=cd5946be205ea0a60dd31235a11f04ac9851ebf6
+ARG WATCHTOWER_VERSION=v1.25.0
+ARG WATCHTOWER_COMMIT=5dedd4170f98e98ca0a0ecd08af9a721aa83a4e3
 
 RUN apk add --no-cache ca-certificates git
 
@@ -21,9 +21,9 @@ COPY watchtower/manual-update.patch /tmp/manual-update.patch
 RUN git apply --check /tmp/manual-update.patch \
     && git apply /tmp/manual-update.patch \
     && gofmt -w internal/api/routes/manual_update.go internal/api/routes/manual_update_test.go \
-        pkg/types/manual_update.go pkg/types/update_params.go \
-        pkg/container/manual_update_test.go pkg/container/metadata.go pkg/container/client.go \
-    && CGO_ENABLED=0 go test ./internal/api/routes ./pkg/container ./pkg/types \
+        internal/settings/config/update/manual_update.go internal/settings/config/update/update.go \
+        internal/container/manual_update_test.go internal/container/metadata.go internal/container/client/client.go \
+    && CGO_ENABLED=0 go test ./internal/api/routes ./internal/container ./internal/container/client ./internal/settings/config/update \
     && CGO_ENABLED=0 go build \
         -trimpath \
         -buildvcs=false \
@@ -33,7 +33,7 @@ RUN git apply --check /tmp/manual-update.patch \
 # =============================================================
 # Stage 2 - Final image: Python + Watchtower + Dashboard
 # =============================================================
-FROM python:3.15.1-alpine@sha256:54448f67d7c31c39e5cdd3ea2d6382395ce142806c284425f8e897d78a0465b3
+FROM python:3.15.3-alpine@sha256:f45f653bdb4fe612ace86462b88f185fbcd54d2a000bff80be87fc09e1605732
 
 RUN apk add --no-cache ca-certificates tzdata
 
@@ -67,7 +67,7 @@ RUN chmod +x /usr/local/bin/start_watchtower.py
 
 LABEL org.opencontainers.image.source="https://github.com/Turiko313/DOCKER-watchtower" \
       org.opencontainers.image.description="Maintained Watchtower fork + secured dashboard" \
-      org.opencontainers.image.version="1.5.2"
+      org.opencontainers.image.version="1.5.3"
 
 EXPOSE 5000
 
