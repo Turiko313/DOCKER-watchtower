@@ -1,0 +1,18 @@
+diff --git a/internal/update/restart/replacement.go b/internal/update/restart/replacement.go
+index 11d511e..682d573 100644
+--- a/internal/update/restart/replacement.go
++++ b/internal/update/restart/replacement.go
+@@ -322,11 +322,13 @@ func (r *containerReplacement) restore(
+ 		log.Debug().Err(err).Msg("Failed to recreate container against the replacement of a container it needs")
+ 	}
+ 
++	failedID := r.newID
+ 	restoreErr := errors.Join(
+ 		r.discard(log, ctx, client, config),
+ 		startAgain(ctx, r.source, client, config),
+ 	)
+ 	if restoreErr != nil {
++		recoverCompose(log, ctx, client, r.source, failedID, config, cause, restoreErr)
+ 		return fmt.Errorf("%w, and %w: %w", cause, errNotRestored, restoreErr)
+ 	}
+ 

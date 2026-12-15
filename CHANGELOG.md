@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.4 — 2026-12-15
+
+- Si Docker ne retrouve ni le nouveau conteneur ni son prédécesseur pendant une mise à jour, Watchtower vérifie si le même service Compose vient d’être recréé. Il peut tenter un démarrage unique par identifiant après une seconde vérification.
+- Le mécanisme conserve le signalement de l’échec initial. Il ne supprime aucun conteneur et ne relance pas les services auparavant arrêtés.
+
 ## 1.5.3 — 2026-12-13
 
 - Une mise à jour ciblée signale une erreur si le nombre de conteneurs vérifiés diffère du nombre demandé, même si Watchtower ne signale aucun échec.
