@@ -11,6 +11,12 @@ from test_core import settings
 
 
 class TestCronValidation(unittest.TestCase):
+    def test_schedule_validation_recovers_after_invalid_inputs(self):
+        for _ in range(10):
+            for invalid in ("0 0 24 * * *", "@every 0s", "*/0 * * * * *"):
+                self.assertFalse(settings.valid_schedule(invalid))
+                self.assertTrue(settings.valid_schedule("59 59 23 31 12 6"))
+
     def test_valid_schedules(self):
         for schedule in ("", "0 0 4 * * *", "*/15 0-30/2 1,12 * jan-mar mon-fri",
                          "0 0 0 ? * sun", "@daily", "@midnight", "@weekly", "@monthly",
