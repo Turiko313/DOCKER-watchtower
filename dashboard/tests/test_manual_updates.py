@@ -105,6 +105,7 @@ class TestManualUpdates(unittest.TestCase):
     def test_global_update_accepts_original_empty_body(self):
         self.assertEqual(self.update({}).status_code, 200)
         self.assertEqual(self.post.call_args.kwargs["params"], {})
+        self.assertGreater(self.post.call_args.kwargs["timeout"][1], 30 * 60)
 
     def test_invalid_targets_never_fall_back_to_global_update(self):
         for data in ({"container": ""}, {"image": " "}, {"container": ".*"},

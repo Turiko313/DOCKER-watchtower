@@ -35,8 +35,9 @@
     </div>
 
     <div class="form-group">
-      <label for="timeout">Timeout de mise a jour (secondes)</label>
-      <input type="number" id="timeout" name="timeout" value="{{ settings.timeout }}" min="10">
+      <label for="timeout">Délai d’arrêt par conteneur (secondes)</label>
+      <input type="number" id="timeout" name="timeout" value="{{ settings.timeout }}" min="10" max="3600" aria-describedby="timeout-help">
+      <small id="timeout-help">Docker force l’arrêt après ce délai (30 s par défaut). Les délais se cumulent et peuvent empêcher la mise à jour des derniers conteneurs.</small>
     </div>
 
     <hr style="border-color:#30363d;margin:1.25rem 0">

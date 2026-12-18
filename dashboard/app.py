@@ -184,7 +184,8 @@ def trigger_update():
             f"{WATCHTOWER_API_URL}/v1/{'manual-update' if targeted else 'update'}",
             headers={"Authorization": f"Bearer {WATCHTOWER_API_TOKEN}"},
             params=params,
-            timeout=120,
+            # Allow the engine's 30-minute batch deadline to expire first.
+            timeout=(5, 1810),
         )
         if response.status_code == 200:
             try:

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.5 — 2026-12-19
+
+- Les mises à jour manuelles disposent par défaut de 30 minutes pour terminer le lot. Une valeur explicite de `WATCHTOWER_HTTP_API_UPDATE_TIMEOUT` reste prioritaire.
+- Le tableau de bord attend désormais le bilan du moteur pendant un peu plus de 30 minutes. Le délai des redémarrages simples reste inchangé.
+- Les paramètres précisent que le délai d’arrêt s’applique à chaque conteneur. Les valeurs déjà enregistrées sont conservées.
+
 ## 1.5.4 — 2026-12-15
 
 - Si Docker ne retrouve ni le nouveau conteneur ni son prédécesseur pendant une mise à jour, Watchtower vérifie si le même service Compose vient d’être recréé. Il peut tenter un démarrage unique par identifiant après une seconde vérification.

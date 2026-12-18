@@ -404,7 +404,7 @@ document.addEventListener('submit', async function(event) {
     sent = true;
     var response = await fetch(form.action, {
       method: 'POST', headers: { 'X-CSRF-Token': CSRF_TOKEN }, body: body,
-      signal: AbortSignal.timeout(130000)
+      signal: AbortSignal.timeout(restarting ? 130000 : 1830000)
     });
     var data = await response.json();
     if (!data || !['success', 'error'].includes(data.status) || typeof data.message !== 'string') {

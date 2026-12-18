@@ -190,9 +190,15 @@ La page **Settings** gère :
 - l’inclusion et la réactivation des conteneurs arrêtés ;
 - le mode surveillance uniquement ;
 - la sélection par label ;
-- le niveau de journalisation et le timeout ;
+- le niveau de journalisation et le délai d’arrêt de chaque conteneur (30 secondes par défaut) ;
 - les notifications Discord ;
 - les commandes OCC exécutées après une mise à jour de Nextcloud.
+
+Lors d’une mise à jour manuelle, l’API accorde par défaut 30 minutes à l’ensemble
+du lot (`WATCHTOWER_HTTP_API_UPDATE_TIMEOUT=30m`). Les délais d’arrêt successifs
+s’ajoutent au temps de téléchargement. Si le délai global expire, Watchtower
+peut ignorer les conteneurs restants. Vérifiez le bilan dans les journaux
+avant de relancer uniquement les services concernés.
 
 Le webhook Discord sauvegardé n’est jamais renvoyé au navigateur. Un champ vide
 le conserve. Pour le remplacer, saisissez une nouvelle URL HTTPS Discord valide.

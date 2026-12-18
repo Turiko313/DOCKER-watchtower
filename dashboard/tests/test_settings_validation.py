@@ -57,6 +57,8 @@ class TestCronValidation(unittest.TestCase):
             runpy.run_path(str(launcher), run_name="__main__")
             self.assertNotIn("WATCHTOWER_SCHEDULE", os.environ)
             self.assertEqual(os.environ["WATCHTOWER_POLL_INTERVAL"], "7200")
+            self.assertEqual(os.environ["WATCHTOWER_HTTP_API_UPDATE_TIMEOUT"], "30m")
+            self.assertEqual(os.environ["WATCHTOWER_TIMEOUT"], "30")
             execv.assert_called_once()
 
 

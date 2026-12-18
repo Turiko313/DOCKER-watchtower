@@ -23,6 +23,9 @@ BOOL_SETTINGS = {
 # invalid, so it cannot abort an update cycle because of container dependencies.
 os.environ.pop("WATCHTOWER_ROLLING_RESTART", None)
 
+# The HTTP deadline covers the entire batch, including sequential Docker stops.
+os.environ.setdefault("WATCHTOWER_HTTP_API_UPDATE_TIMEOUT", "30m")
+
 try:
     with open(SETTINGS_FILE) as f:
         s = json.load(f)
