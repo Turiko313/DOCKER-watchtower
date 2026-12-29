@@ -87,7 +87,7 @@
 
 <!-- Trigger update -->
 <div class="card">
-  <div style="display:flex;align-items:center;justify-content:space-between">
+  <div class="card-toolbar">
     <h2>Mise a jour manuelle</h2>
     <form method="POST" action="{{ url_for('trigger_update') }}" id="updateForm" data-action="update"
           data-state-key="{{ ['update', 'all', '']|tojson|forceescape }}">
@@ -105,9 +105,9 @@
 <!-- Containers table -->
 <div id="updateResult" role="status" aria-live="polite" hidden></div>
 <div class="card">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem">
+  <div class="card-toolbar" style="margin-bottom:.75rem">
     <h2 style="margin-bottom:0">Conteneurs</h2>
-    <div style="display:flex;gap:.5rem">
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem">
       <button class="btn filter-btn active" data-filter="all">Tous</button>
       <button class="btn filter-btn" data-filter="running">Running</button>
       <button class="btn filter-btn" data-filter="stopped">Arrêtés</button>
@@ -132,8 +132,8 @@
           {% set c = group[0] %}
           <tr data-status="{{ c.status }}">
             <td>{{ action_buttons(container=c.name) }}</td>
-            <td><strong>{{ c.name }}</strong></td>
-            <td style="font-size:.85rem;color:#8b949e">{{ c.image }}</td>
+            <td class="container-name"><strong>{{ c.name }}</strong></td>
+            <td class="container-image">{{ c.image }}</td>
             <td>
               {% if c.status == 'running' %}
                 <span class="badge running">running</span>
@@ -147,7 +147,7 @@
             <td>
               {{ watchtower_badge(c) }}
             </td>
-            <td style="font-size:.85rem;color:#8b949e">{{ c.created }}</td>
+            <td class="container-created">{{ c.created }}</td>
           </tr>
         {% else %}
           {% set ns.gid = ns.gid + 1 %}
@@ -155,8 +155,8 @@
           {% set stopped = group|length - running %}
           <tr class="group-header" data-group="{{ ns.gid }}" data-image="{{ image }}" data-statuses="{{ group|map(attribute='status')|join(',') }}">
             <td>{{ action_buttons(image=image) }}</td>
-            <td><strong>▶ {{ group|length }} conteneurs</strong></td>
-            <td style="font-size:.85rem;color:#8b949e">{{ image }}</td>
+            <td class="container-name"><strong>▶ {{ group|length }} conteneurs</strong></td>
+            <td class="container-image">{{ image }}</td>
             <td>
               <span class="badge running">{{ running }}/{{ group|length }}</span>
               {% if stopped > 0 %}
@@ -174,13 +174,13 @@
                 <span class="badge paused">indisponible</span>
               {% endif %}
             </td>
-            <td></td>
+            <td class="container-created"></td>
           </tr>
           {% for c in group %}
           <tr class="group-child" data-group="{{ ns.gid }}" data-status="{{ c.status }}" style="display:none">
             <td>{{ action_buttons(container=c.name) }}</td>
-            <td style="padding-left:2rem">↳ <strong>{{ c.name }}</strong></td>
-            <td style="font-size:.85rem;color:#8b949e">{{ c.image }}</td>
+            <td class="container-name" style="padding-left:2rem">↳ <strong>{{ c.name }}</strong></td>
+            <td class="container-image">{{ c.image }}</td>
             <td>
               {% if c.status == 'running' %}
                 <span class="badge running">running</span>
@@ -194,7 +194,7 @@
             <td>
               {{ watchtower_badge(c) }}
             </td>
-            <td style="font-size:.85rem;color:#8b949e">{{ c.created }}</td>
+            <td class="container-created">{{ c.created }}</td>
           </tr>
           {% endfor %}
         {% endif %}

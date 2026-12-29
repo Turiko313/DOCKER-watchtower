@@ -28,6 +28,10 @@
     /* Tables */
     table{width:100%;border-collapse:collapse}
     .table-scroll{overflow-x:auto}
+    .card-toolbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+    .container-name,.container-image{overflow-wrap:anywhere}
+    .container-image,.container-created{font-size:.85rem;color:#8b949e}
+    @media(min-width:851px){.container-name{min-width:8.5rem}}
     th,td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid #21262d}
     th{color:#8b949e;font-weight:600;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px}
     /* Badges */
@@ -66,7 +70,22 @@
     .action-legend span::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:.35rem;background:#1f6feb}
     .action-legend .legend-success::before{background:#3fb950}
     .action-legend .legend-error::before{background:#f85149}
-    @media(max-width:600px){.container-actions{flex-direction:column;align-items:stretch}.container-actions .container-action{width:100%}}
+    @media(min-width:851px) and (max-width:1024px){
+      .container-actions{flex-direction:column;align-items:stretch}
+      .container-actions .container-action{width:100%}
+    }
+    @media(max-width:850px){
+      nav{flex-wrap:wrap;gap:.75rem}
+      .table-scroll table,.table-scroll tbody{display:block}
+      .table-scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      .table-scroll tbody tr{display:grid;grid-template-columns:fit-content(45%) minmax(0,1fr);gap:.5rem;padding:.85rem 0;border-top:1px solid #30363d}
+      .table-scroll td{padding:0;border:0}
+      .container-name,.container-image,.container-created,.table-scroll td:first-child{grid-column:1/-1}
+      .container-created:empty{display:none}
+      .container-created::before{content:'Créé le '}
+      .table-scroll td:first-child{order:1}
+      .container-actions{flex-wrap:wrap}
+    }
     @media(prefers-reduced-motion:reduce){.container-action{transition:none}.spinner{animation:none}}
     .btn.filter-btn{padding:.3rem .75rem;font-size:.8rem}
     .btn.filter-btn.active{background:#238636;border-color:#238636;color:#fff}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.6 — 2026-12-29
+
+- Les noms et les références d’images longues, y compris les empreintes SHA-256, passent à la ligne dans le tableau des conteneurs et dans les groupes dépliés.
+- Sur petit écran, les informations de chaque conteneur et les boutons s’affichent sans défilement horizontal.
+
 ## 1.5.5 — 2026-12-19
 
 - Les mises à jour manuelles disposent par défaut de 30 minutes pour terminer le lot. Une valeur explicite de `WATCHTOWER_HTTP_API_UPDATE_TIMEOUT` reste prioritaire.
